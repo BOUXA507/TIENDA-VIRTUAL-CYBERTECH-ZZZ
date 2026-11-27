@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybertech - Catálogo de Productos (50 artículos)</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- BARRA SUPERIOR INFORMATIVA -->
+<div class="top-bar">
+    <div class="top-bar-info">
+        <span>🇵🇦 Envíos a todo Panamá</span>
+        <span>💳 Aceptamos Yappy, Tarjetas y Transferencias</span>
+    </div>
+    <div>
+        <span class="top-bar-badge">Catálogo Oficial 2026 - 50 Productos</span>
+    </div>
+</div>
+
+<!-- ENCABEZADO -->
+<header>
+    <div class="logo">
+        <a href="index.html">
+            <img src="imagenes/logo-blanco.svg" alt="Cybertech Logo" class="logo-img">
+        </a>
+    </div>
+    <button class="menu-hamburguesa" id="btnMenu" onclick="toggleMenu()" aria-label="Abrir menú de navegación">
+        ☰
+    </button>
+    <nav id="menuNav">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html" class="activo">Productos</a>
+        <a href="favoritos.html" class="nav-favoritos">
+            Favoritos ❤️ <span id="contadorFavoritos">0</span>
+        </a>
+        <a href="carrito.html" class="nav-carrito">
+            Carrito 🛒 <span id="contadorCarrito">0</span>
+        </a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</header>
+
+<!-- CONTENEDOR PRINCIPAL -->
+<main class="contenedor">
+    <div class="breadcrumb">
+        <a href="index.html">Inicio</a> / <span>Catálogo de Productos</span>
+    </div>
+
+    <div class="seccion-header" style="text-align: left; margin-bottom: 20px;">
+        <h1>Catálogo de Productos</h1>
+        <p>Explora nuestros 50 artículos de tecnología organizados en 5 categorías (10 por categoría) con stock en tiempo real y marcas oficiales.</p>
+    </div>
+
+    <!-- LAYOUT: MENÚ VERTICAL A LA IZQUIERDA Y CATÁLOGO A LA DERECHA -->
+    <div class="catalogo-layout">
+        
+        <!-- BARRA LATERAL IZQUIERDA (CATEGORÍAS VERTICALES) -->
+        <aside class="sidebar-categorias">
+            <div class="sidebar-titulo">
+                <span>📂 Categorías</span>
+                <span>50 productos</span>
+            </div>
+            <ul class="lista-categorias-vertical">
+                <li>
+                    <button class="cat-btn activo" onclick="filtrarCategoria('todos')">
+                        <span class="cat-info"><span>🌐</span> Todos los productos</span>
+                        <span class="cat-badge">50</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="cat-btn" onclick="filtrarCategoria('computadoras')">
+                        <span class="cat-info"><span>💻</span> Computadoras</span>
+                        <span class="cat-badge">10</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="cat-btn" onclick="filtrarCategoria('celulares')">
+                        <span class="cat-info"><span>📱</span> Celulares</span>
+                        <span class="cat-badge">10</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="cat-btn" onclick="filtrarCategoria('audio')">
+                        <span class="cat-info"><span>🎧</span> Audio</span>
+                        <span class="cat-badge">10</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="cat-btn" onclick="filtrarCategoria('accesorios')">
+                        <span class="cat-info"><span>⌨️</span> Accesorios</span>
+                        <span class="cat-badge">10</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="cat-btn" onclick="filtrarCategoria('gaming')">
+                        <span class="cat-info"><span>🎮</span> Gaming</span>
+                        <span class="cat-badge">10</span>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="sidebar-banner-promo">
+                <h4>🚚 Envío Gratis a Todo Panamá</h4>
+                <p>En compras seleccionadas con entrega rápida en Ciudad de Panamá, Panamá Oeste e Interior.</p>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO DERECHO: BUSCADOR Y PRODUCTOS -->
+        <section class="catalogo-contenido-derecha">
+            <!-- CONTENEDOR DE BUSCADOR -->
+            <div class="buscador-wrapper" style="margin-bottom: 25px;">
+                <div class="buscador">
+                    <span class="lupa">🔍</span>
+                    <input
+                        type="text"
+                        id="buscador"
+                        placeholder="Buscar por nombre, categoría o marca (ej. Lenovo, Apple, Sony, Gaming...)"
+                        onkeyup="filtrarProductos()"
+                    >
+                    <button type="button" class="btn-limpiar" onclick="limpiarBuscador()" title="Limpiar búsqueda">✕</button>
+                </div>
+                <div class="contador-resultados" id="contadorResultados">
+                    Mostrando 50 de 50 productos disponibles (10 por categoría)
+                </div>
+            </div>
+
+            <!-- GRID DE 50 PRODUCTOS -->
+            <div class="productos" id="listaProductos">
+        <!-- 1 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="Laptop Lenovo IdeaPad 3" data-marca="Lenovo">
+            <button class="btn-card-fav" data-id="1" onclick="toggleFavorito(1)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">Lenovo</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(1)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto1.jpg" alt="Laptop Lenovo IdeaPad 3" onerror="this.src='imagenes/producto1.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(1)" style="cursor: pointer;" title="Haz clic para ver detalles">Laptop Lenovo IdeaPad 3</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>14 unidades</strong>
+            </div>
+            <p>Portátil eficiente con procesador Ryzen 5, 8GB RAM y SSD 512GB para estudio, programación y oficina.</p>
+            <div class="producto-precio-box">
+                <strong>$650.00 <span>B/. 650.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(1, -1)">-</button>
+                    <input type="number" id="qtyCard_1" value="1" min="1" max="14" readonly>
+                    <button type="button" onclick="cambiarQtyCard(1, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(1)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(1)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 2 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="Laptop HP 15 Core i5" data-marca="HP">
+            <button class="btn-card-fav" data-id="2" onclick="toggleFavorito(2)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">HP</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(2)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto2.jpg" alt="Laptop HP 15 Core i5" onerror="this.src='imagenes/producto2.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(2)" style="cursor: pointer;" title="Haz clic para ver detalles">Laptop HP 15 Core i5</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>9 unidades</strong>
+            </div>
+            <p>Laptop moderna con procesador Intel Core i5 de 12va generación y pantalla 15.6 pulgadas Full HD para proyectos.</p>
+            <div class="producto-precio-box">
+                <strong>$720.00 <span>B/. 720.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(2, -1)">-</button>
+                    <input type="number" id="qtyCard_2" value="1" min="1" max="9" readonly>
+                    <button type="button" onclick="cambiarQtyCard(2, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(2)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(2)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 3 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="PC de Escritorio Dell OptiPlex" data-marca="Dell">
+            <button class="btn-card-fav" data-id="3" onclick="toggleFavorito(3)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">Dell</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(3)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto3.jpg" alt="PC de Escritorio Dell OptiPlex" onerror="this.src='imagenes/producto3.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(3)" style="cursor: pointer;" title="Haz clic para ver detalles">PC de Escritorio Dell OptiPlex</h3>
+            <div class="disponibilidad-box stock-bajo">
+                🟢 Disponibles: <strong>7 unidades</strong>
+            </div>
+            <p>Computadora de escritorio completa y robusta para oficina, teletrabajo y productividad en el hogar.</p>
+            <div class="producto-precio-box">
+                <strong>$580.00 <span>B/. 580.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(3, -1)">-</button>
+                    <input type="number" id="qtyCard_3" value="1" min="1" max="7" readonly>
+                    <button type="button" onclick="cambiarQtyCard(3, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(3)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(3)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 4 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="MacBook Air M2 13 pulgadas" data-marca="Apple">
+            <button class="btn-card-fav" data-id="4" onclick="toggleFavorito(4)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">Apple</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(4)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto4.jpg" alt="MacBook Air M2 13 pulgadas" onerror="this.src='imagenes/producto4.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(4)" style="cursor: pointer;" title="Haz clic para ver detalles">MacBook Air M2 13 pulgadas</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>12 unidades</strong>
+            </div>
+            <p>Ultrabook ligera y potente con chip Apple M2, batería de 18 horas y pantalla Liquid Retina de alta resolución.</p>
+            <div class="producto-precio-box">
+                <strong>$1099.00 <span>B/. 1099.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(4, -1)">-</button>
+                    <input type="number" id="qtyCard_4" value="1" min="1" max="12" readonly>
+                    <button type="button" onclick="cambiarQtyCard(4, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(4)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(4)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 5 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="Laptop ASUS Vivobook 16" data-marca="ASUS">
+            <button class="btn-card-fav" data-id="5" onclick="toggleFavorito(5)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">ASUS</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(5)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto5.jpg" alt="Laptop ASUS Vivobook 16" onerror="this.src='imagenes/producto5.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(5)" style="cursor: pointer;" title="Haz clic para ver detalles">Laptop ASUS Vivobook 16</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>10 unidades</strong>
+            </div>
+            <p>Pantalla expansiva de 16 pulgadas ideal para diseño gráfico, hojas de cálculo, ingeniería y multitarea.</p>
+            <div class="producto-precio-box">
+                <strong>$680.00 <span>B/. 680.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(5, -1)">-</button>
+                    <input type="number" id="qtyCard_5" value="1" min="1" max="10" readonly>
+                    <button type="button" onclick="cambiarQtyCard(5, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(5)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(5)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 6 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="Laptop Acer Aspire 5" data-marca="Acer">
+            <button class="btn-card-fav" data-id="6" onclick="toggleFavorito(6)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">Acer</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(6)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto6.jpg" alt="Laptop Acer Aspire 5" onerror="this.src='imagenes/producto6.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(6)" style="cursor: pointer;" title="Haz clic para ver detalles">Laptop Acer Aspire 5</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>15 unidades</strong>
+            </div>
+            <p>Equipo accesible de alto rendimiento y durabilidad excelente para tareas académicas y universitarias.</p>
+            <div class="producto-precio-box">
+                <strong>$520.00 <span>B/. 520.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(6, -1)">-</button>
+                    <input type="number" id="qtyCard_6" value="1" min="1" max="15" readonly>
+                    <button type="button" onclick="cambiarQtyCard(6, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(6)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(6)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 7 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="PC Gamer Master Desktop" data-marca="Cybertech Custom">
+            <button class="btn-card-fav" data-id="7" onclick="toggleFavorito(7)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">Cybertech Custom</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(7)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto7.jpg" alt="PC Gamer Master Desktop" onerror="this.src='imagenes/producto7.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(7)" style="cursor: pointer;" title="Haz clic para ver detalles">PC Gamer Master Desktop</h3>
+            <div class="disponibilidad-box stock-bajo">
+                🟢 Disponibles: <strong>5 unidades</strong>
+            </div>
+            <p>Torre de escritorio de alto rendimiento con gráfica NVIDIA GeForce RTX, 32GB RAM y refrigeración líquida RGB.</p>
+            <div class="producto-precio-box">
+                <strong>$1250.00 <span>B/. 1250.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(7, -1)">-</button>
+                    <input type="number" id="qtyCard_7" value="1" min="1" max="5" readonly>
+                    <button type="button" onclick="cambiarQtyCard(7, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(7)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(7)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 8 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="Laptop Lenovo ThinkPad E14" data-marca="Lenovo">
+            <button class="btn-card-fav" data-id="8" onclick="toggleFavorito(8)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">Lenovo</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(8)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto8.jpg" alt="Laptop Lenovo ThinkPad E14" onerror="this.src='imagenes/producto8.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(8)" style="cursor: pointer;" title="Haz clic para ver detalles">Laptop Lenovo ThinkPad E14</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>8 unidades</strong>
+            </div>
+            <p>Portátil corporativa de gran resistencia con seguridad biométrica dTPM 2.0 y teclado ergonómico legendario.</p>
+            <div class="producto-precio-box">
+                <strong>$890.00 <span>B/. 890.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(8, -1)">-</button>
+                    <input type="number" id="qtyCard_8" value="1" min="1" max="8" readonly>
+                    <button type="button" onclick="cambiarQtyCard(8, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(8)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(8)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 9 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="All-in-One HP 24 pulgadas Touch" data-marca="HP">
+            <button class="btn-card-fav" data-id="9" onclick="toggleFavorito(9)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">HP</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(9)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto9.jpg" alt="All-in-One HP 24 pulgadas Touch" onerror="this.src='imagenes/producto9.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(9)" style="cursor: pointer;" title="Haz clic para ver detalles">All-in-One HP 24 pulgadas Touch</h3>
+            <div class="disponibilidad-box stock-bajo">
+                🟢 Disponibles: <strong>6 unidades</strong>
+            </div>
+            <p>Computadora todo-en-uno elegante con pantalla táctil Full HD de 24 pulgadas, cámara retráctil y altavoces estéreo.</p>
+            <div class="producto-precio-box">
+                <strong>$780.00 <span>B/. 780.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(9, -1)">-</button>
+                    <input type="number" id="qtyCard_9" value="1" min="1" max="6" readonly>
+                    <button type="button" onclick="cambiarQtyCard(9, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(9)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(9)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 10 -->
+        <div class="producto" data-categoria="computadoras" data-nombre="Mini PC ASUS PN50" data-marca="ASUS">
+            <button class="btn-card-fav" data-id="10" onclick="toggleFavorito(10)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Computadoras</span>
+            <span class="tag-marca-card">ASUS</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(10)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto10.jpg" alt="Mini PC ASUS PN50" onerror="this.src='imagenes/producto10.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(10)" style="cursor: pointer;" title="Haz clic para ver detalles">Mini PC ASUS PN50</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>11 unidades</strong>
+            </div>
+            <p>Computadora de factor ultra compacto y bajo consumo para optimizar tu espacio de trabajo o centro multimedia.</p>
+            <div class="producto-precio-box">
+                <strong>$430.00 <span>B/. 430.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(10, -1)">-</button>
+                    <input type="number" id="qtyCard_10" value="1" min="1" max="11" readonly>
+                    <button type="button" onclick="cambiarQtyCard(10, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(10)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(10)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 11 -->
+        <div class="producto" data-categoria="celulares" data-nombre="Samsung Galaxy A55 5G" data-marca="Samsung">
+            <button class="btn-card-fav" data-id="11" onclick="toggleFavorito(11)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">Samsung</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(11)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto11.jpg" alt="Samsung Galaxy A55 5G" onerror="this.src='imagenes/producto11.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(11)" style="cursor: pointer;" title="Haz clic para ver detalles">Samsung Galaxy A55 5G</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>22 unidades</strong>
+            </div>
+            <p>Smartphone 5G con pantalla Super AMOLED de 120Hz, marco de aluminio y triple cámara de alta resolución 50MP.</p>
+            <div class="producto-precio-box">
+                <strong>$420.00 <span>B/. 420.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(11, -1)">-</button>
+                    <input type="number" id="qtyCard_11" value="1" min="1" max="22" readonly>
+                    <button type="button" onclick="cambiarQtyCard(11, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(11)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(11)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 12 -->
+        <div class="producto" data-categoria="celulares" data-nombre="iPhone 15 128GB" data-marca="Apple">
+            <button class="btn-card-fav" data-id="12" onclick="toggleFavorito(12)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">Apple</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(12)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto12.jpg" alt="iPhone 15 128GB" onerror="this.src='imagenes/producto12.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(12)" style="cursor: pointer;" title="Haz clic para ver detalles">iPhone 15 128GB</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>16 unidades</strong>
+            </div>
+            <p>Smartphone Apple de alto rendimiento con Dynamic Island, chip A16 Bionic, USB-C y cámara principal de 48MP.</p>
+            <div class="producto-precio-box">
+                <strong>$799.00 <span>B/. 799.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(12, -1)">-</button>
+                    <input type="number" id="qtyCard_12" value="1" min="1" max="16" readonly>
+                    <button type="button" onclick="cambiarQtyCard(12, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(12)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(12)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 13 -->
+        <div class="producto" data-categoria="celulares" data-nombre="Xiaomi Redmi Note 13 Pro" data-marca="Xiaomi">
+            <button class="btn-card-fav" data-id="13" onclick="toggleFavorito(13)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">Xiaomi</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(13)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto13.jpg" alt="Xiaomi Redmi Note 13 Pro" onerror="this.src='imagenes/producto13.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(13)" style="cursor: pointer;" title="Haz clic para ver detalles">Xiaomi Redmi Note 13 Pro</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>25 unidades</strong>
+            </div>
+            <p>Smartphone con cámara de 200MP con OIS, pantalla AMOLED 120Hz, carga turbo de 67W y batería de larga duración.</p>
+            <div class="producto-precio-box">
+                <strong>$280.00 <span>B/. 280.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(13, -1)">-</button>
+                    <input type="number" id="qtyCard_13" value="1" min="1" max="25" readonly>
+                    <button type="button" onclick="cambiarQtyCard(13, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(13)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(13)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 14 -->
+        <div class="producto" data-categoria="celulares" data-nombre="Motorola Edge 40 Neo" data-marca="Motorola">
+            <button class="btn-card-fav" data-id="14" onclick="toggleFavorito(14)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">Motorola</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(14)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto14.jpg" alt="Motorola Edge 40 Neo" onerror="this.src='imagenes/producto14.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(14)" style="cursor: pointer;" title="Haz clic para ver detalles">Motorola Edge 40 Neo</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>13 unidades</strong>
+            </div>
+            <p>Diseño ultradelgado con certificación contra agua y polvo IP68, pantalla curva pOLED 144Hz y sonido Dolby Atmos.</p>
+            <div class="producto-precio-box">
+                <strong>$340.00 <span>B/. 340.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(14, -1)">-</button>
+                    <input type="number" id="qtyCard_14" value="1" min="1" max="13" readonly>
+                    <button type="button" onclick="cambiarQtyCard(14, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(14)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(14)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 15 -->
+        <div class="producto" data-categoria="celulares" data-nombre="Samsung Galaxy S24 Ultra" data-marca="Samsung">
+            <button class="btn-card-fav" data-id="15" onclick="toggleFavorito(15)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">Samsung</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(15)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto15.jpg" alt="Samsung Galaxy S24 Ultra" onerror="this.src='imagenes/producto15.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(15)" style="cursor: pointer;" title="Haz clic para ver detalles">Samsung Galaxy S24 Ultra</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>8 unidades</strong>
+            </div>
+            <p>El flagship definitivo en titanio con Galaxy AI, zoom óptico 100x de 200MP y lápiz óptico S-Pen integrado.</p>
+            <div class="producto-precio-box">
+                <strong>$1199.00 <span>B/. 1199.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(15, -1)">-</button>
+                    <input type="number" id="qtyCard_15" value="1" min="1" max="8" readonly>
+                    <button type="button" onclick="cambiarQtyCard(15, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(15)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(15)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 16 -->
+        <div class="producto" data-categoria="celulares" data-nombre="Google Pixel 8 Pro" data-marca="Google">
+            <button class="btn-card-fav" data-id="16" onclick="toggleFavorito(16)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">Google</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(16)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto16.jpg" alt="Google Pixel 8 Pro" onerror="this.src='imagenes/producto16.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(16)" style="cursor: pointer;" title="Haz clic para ver detalles">Google Pixel 8 Pro</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>9 unidades</strong>
+            </div>
+            <p>Fotografía computacional de nivel profesional con chip Google Tensor G3 y las funciones más avanzadas de Android.</p>
+            <div class="producto-precio-box">
+                <strong>$850.00 <span>B/. 850.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(16, -1)">-</button>
+                    <input type="number" id="qtyCard_16" value="1" min="1" max="9" readonly>
+                    <button type="button" onclick="cambiarQtyCard(16, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(16)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(16)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 17 -->
+        <div class="producto" data-categoria="celulares" data-nombre="Honor Magic 6 Lite" data-marca="Honor">
+            <button class="btn-card-fav" data-id="17" onclick="toggleFavorito(17)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">Honor</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(17)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto17.jpg" alt="Honor Magic 6 Lite" onerror="this.src='imagenes/producto17.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(17)" style="cursor: pointer;" title="Haz clic para ver detalles">Honor Magic 6 Lite</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>18 unidades</strong>
+            </div>
+            <p>Pantalla ultra resistente anticaídas 360 grados, batería masiva de 5800mAh y cámara nítida de 108MP.</p>
+            <div class="producto-precio-box">
+                <strong>$290.00 <span>B/. 290.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(17, -1)">-</button>
+                    <input type="number" id="qtyCard_17" value="1" min="1" max="18" readonly>
+                    <button type="button" onclick="cambiarQtyCard(17, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(17)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(17)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 18 -->
+        <div class="producto" data-categoria="celulares" data-nombre="POCO X6 Pro 5G" data-marca="Xiaomi POCO">
+            <button class="btn-card-fav" data-id="18" onclick="toggleFavorito(18)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">Xiaomi POCO</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(18)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto18.jpg" alt="POCO X6 Pro 5G" onerror="this.src='imagenes/producto18.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(18)" style="cursor: pointer;" title="Haz clic para ver detalles">POCO X6 Pro 5G</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>14 unidades</strong>
+            </div>
+            <p>Potencia gamer sobresaliente con procesador Dimensity 8300-Ultra, pantalla CrystalRes Flow AMOLED y carga 67W.</p>
+            <div class="producto-precio-box">
+                <strong>$360.00 <span>B/. 360.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(18, -1)">-</button>
+                    <input type="number" id="qtyCard_18" value="1" min="1" max="14" readonly>
+                    <button type="button" onclick="cambiarQtyCard(18, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(18)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(18)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 19 -->
+        <div class="producto" data-categoria="celulares" data-nombre="iPhone 13 128GB" data-marca="Apple">
+            <button class="btn-card-fav" data-id="19" onclick="toggleFavorito(19)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">Apple</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(19)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto19.jpg" alt="iPhone 13 128GB" onerror="this.src='imagenes/producto19.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(19)" style="cursor: pointer;" title="Haz clic para ver detalles">iPhone 13 128GB</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>10 unidades</strong>
+            </div>
+            <p>Excelente equilibrio entre costo y rendimiento con modo cine en 4K, chip A15 Bionic y gran duración de batería.</p>
+            <div class="producto-precio-box">
+                <strong>$580.00 <span>B/. 580.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(19, -1)">-</button>
+                    <input type="number" id="qtyCard_19" value="1" min="1" max="10" readonly>
+                    <button type="button" onclick="cambiarQtyCard(19, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(19)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(19)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 20 -->
+        <div class="producto" data-categoria="celulares" data-nombre="OnePlus Nord CE 3 Lite" data-marca="OnePlus">
+            <button class="btn-card-fav" data-id="20" onclick="toggleFavorito(20)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Celulares</span>
+            <span class="tag-marca-card">OnePlus</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(20)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto20.jpg" alt="OnePlus Nord CE 3 Lite" onerror="this.src='imagenes/producto20.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(20)" style="cursor: pointer;" title="Haz clic para ver detalles">OnePlus Nord CE 3 Lite</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>17 unidades</strong>
+            </div>
+            <p>Cámara principal de 108MP, altavoces estéreo potentes, pantalla brillante a 120Hz y carga SuperVOOC de 67W.</p>
+            <div class="producto-precio-box">
+                <strong>$230.00 <span>B/. 230.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(20, -1)">-</button>
+                    <input type="number" id="qtyCard_20" value="1" min="1" max="17" readonly>
+                    <button type="button" onclick="cambiarQtyCard(20, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(20)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(20)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 21 -->
+        <div class="producto" data-categoria="audio" data-nombre="Audífonos Sony WH-CH520" data-marca="Sony">
+            <button class="btn-card-fav" data-id="21" onclick="toggleFavorito(21)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">Sony</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(21)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto21.jpg" alt="Audífonos Sony WH-CH520" onerror="this.src='imagenes/producto21.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(21)" style="cursor: pointer;" title="Haz clic para ver detalles">Audífonos Sony WH-CH520</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>30 unidades</strong>
+            </div>
+            <p>Audífonos inalámbricos supraaurales con hasta 50 horas de reproducción continua y conexión multipunto Bluetooth.</p>
+            <div class="producto-precio-box">
+                <strong>$45.00 <span>B/. 45.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(21, -1)">-</button>
+                    <input type="number" id="qtyCard_21" value="1" min="1" max="30" readonly>
+                    <button type="button" onclick="cambiarQtyCard(21, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(21)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(21)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 22 -->
+        <div class="producto" data-categoria="audio" data-nombre="Parlante JBL Flip 6" data-marca="JBL">
+            <button class="btn-card-fav" data-id="22" onclick="toggleFavorito(22)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">JBL</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(22)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto22.jpg" alt="Parlante JBL Flip 6" onerror="this.src='imagenes/producto22.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(22)" style="cursor: pointer;" title="Haz clic para ver detalles">Parlante JBL Flip 6</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>20 unidades</strong>
+            </div>
+            <p>Sonido potente portátil a 2 vías, radiadores pasivos duales de bajos profundos y protección contra agua IP67.</p>
+            <div class="producto-precio-box">
+                <strong>$95.00 <span>B/. 95.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(22, -1)">-</button>
+                    <input type="number" id="qtyCard_22" value="1" min="1" max="20" readonly>
+                    <button type="button" onclick="cambiarQtyCard(22, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(22)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(22)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 23 -->
+        <div class="producto" data-categoria="audio" data-nombre="Micrófono USB HyperX QuadCast" data-marca="HyperX">
+            <button class="btn-card-fav" data-id="23" onclick="toggleFavorito(23)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">HyperX</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(23)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto23.jpg" alt="Micrófono USB HyperX QuadCast" onerror="this.src='imagenes/producto23.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(23)" style="cursor: pointer;" title="Haz clic para ver detalles">Micrófono USB HyperX QuadCast</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>12 unidades</strong>
+            </div>
+            <p>Micrófono condensador con montura antivibración integrada, filtro antipop interno y sensor táctil de silenciado.</p>
+            <div class="producto-precio-box">
+                <strong>$110.00 <span>B/. 110.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(23, -1)">-</button>
+                    <input type="number" id="qtyCard_23" value="1" min="1" max="12" readonly>
+                    <button type="button" onclick="cambiarQtyCard(23, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(23)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(23)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 24 -->
+        <div class="producto" data-categoria="audio" data-nombre="AirPods 3ra Generación" data-marca="Apple">
+            <button class="btn-card-fav" data-id="24" onclick="toggleFavorito(24)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">Apple</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(24)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto24.jpg" alt="AirPods 3ra Generación" onerror="this.src='imagenes/producto24.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(24)" style="cursor: pointer;" title="Haz clic para ver detalles">AirPods 3ra Generación</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>15 unidades</strong>
+            </div>
+            <p>Audio espacial personalizado con seguimiento dinámico de la cabeza, ecualización adaptativa y estuche MagSafe.</p>
+            <div class="producto-precio-box">
+                <strong>$169.00 <span>B/. 169.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(24, -1)">-</button>
+                    <input type="number" id="qtyCard_24" value="1" min="1" max="15" readonly>
+                    <button type="button" onclick="cambiarQtyCard(24, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(24)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(24)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 25 -->
+        <div class="producto" data-categoria="audio" data-nombre="Audífonos Sony WH-1000XM5" data-marca="Sony">
+            <button class="btn-card-fav" data-id="25" onclick="toggleFavorito(25)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">Sony</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(25)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto25.jpg" alt="Audífonos Sony WH-1000XM5" onerror="this.src='imagenes/producto25.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(25)" style="cursor: pointer;" title="Haz clic para ver detalles">Audífonos Sony WH-1000XM5</h3>
+            <div class="disponibilidad-box stock-bajo">
+                🟢 Disponibles: <strong>7 unidades</strong>
+            </div>
+            <p>Cancelación de ruido líder en la industria con dos procesadores, audio Hi-Res inalámbrico y llamadas ultra nítidas.</p>
+            <div class="producto-precio-box">
+                <strong>$320.00 <span>B/. 320.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(25, -1)">-</button>
+                    <input type="number" id="qtyCard_25" value="1" min="1" max="7" readonly>
+                    <button type="button" onclick="cambiarQtyCard(25, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(25)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(25)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 26 -->
+        <div class="producto" data-categoria="audio" data-nombre="Parlante Amazon Echo Dot 5" data-marca="Amazon">
+            <button class="btn-card-fav" data-id="26" onclick="toggleFavorito(26)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">Amazon</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(26)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto26.jpg" alt="Parlante Amazon Echo Dot 5" onerror="this.src='imagenes/producto26.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(26)" style="cursor: pointer;" title="Haz clic para ver detalles">Parlante Amazon Echo Dot 5</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>25 unidades</strong>
+            </div>
+            <p>Parlante inteligente con control por voz de Alexa, sonido mejorado con voces más claras y detección de movimiento.</p>
+            <div class="producto-precio-box">
+                <strong>$50.00 <span>B/. 50.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(26, -1)">-</button>
+                    <input type="number" id="qtyCard_26" value="1" min="1" max="25" readonly>
+                    <button type="button" onclick="cambiarQtyCard(26, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(26)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(26)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 27 -->
+        <div class="producto" data-categoria="audio" data-nombre="Barra de Sonido Samsung TV" data-marca="Samsung">
+            <button class="btn-card-fav" data-id="27" onclick="toggleFavorito(27)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">Samsung</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(27)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto27.jpg" alt="Barra de Sonido Samsung TV" onerror="this.src='imagenes/producto27.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(27)" style="cursor: pointer;" title="Haz clic para ver detalles">Barra de Sonido Samsung TV</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>9 unidades</strong>
+            </div>
+            <p>Sistema de audio envolvente 2.1 canales con subwoofer inalámbrico independiente, bluetooth y modo juego optimizado.</p>
+            <div class="producto-precio-box">
+                <strong>$135.00 <span>B/. 135.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(27, -1)">-</button>
+                    <input type="number" id="qtyCard_27" value="1" min="1" max="9" readonly>
+                    <button type="button" onclick="cambiarQtyCard(27, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(27)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(27)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 28 -->
+        <div class="producto" data-categoria="audio" data-nombre="Audífonos Deportivos JBL Tune Flex" data-marca="JBL">
+            <button class="btn-card-fav" data-id="28" onclick="toggleFavorito(28)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">JBL</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(28)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto28.jpg" alt="Audífonos Deportivos JBL Tune Flex" onerror="this.src='imagenes/producto28.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(28)" style="cursor: pointer;" title="Haz clic para ver detalles">Audífonos Deportivos JBL Tune Flex</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>18 unidades</strong>
+            </div>
+            <p>Auriculares True Wireless ergonómicos resistentes al sudor IPX4 con sonido Pure Bass y cancelación de ruido activa.</p>
+            <div class="producto-precio-box">
+                <strong>$60.00 <span>B/. 60.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(28, -1)">-</button>
+                    <input type="number" id="qtyCard_28" value="1" min="1" max="18" readonly>
+                    <button type="button" onclick="cambiarQtyCard(28, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(28)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(28)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 29 -->
+        <div class="producto" data-categoria="audio" data-nombre="Micrófono Condensador Blue Yeti" data-marca="Logitech Blue">
+            <button class="btn-card-fav" data-id="29" onclick="toggleFavorito(29)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">Logitech Blue</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(29)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto29.jpg" alt="Micrófono Condensador Blue Yeti" onerror="this.src='imagenes/producto29.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(29)" style="cursor: pointer;" title="Haz clic para ver detalles">Micrófono Condensador Blue Yeti</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>11 unidades</strong>
+            </div>
+            <p>El estándar de oro para creadores de contenido, streaming y podcasts con 4 patrones de captación seleccionables.</p>
+            <div class="producto-precio-box">
+                <strong>$125.00 <span>B/. 125.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(29, -1)">-</button>
+                    <input type="number" id="qtyCard_29" value="1" min="1" max="11" readonly>
+                    <button type="button" onclick="cambiarQtyCard(29, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(29)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(29)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 30 -->
+        <div class="producto" data-categoria="audio" data-nombre="Parlante Anker Soundcore 2" data-marca="Anker">
+            <button class="btn-card-fav" data-id="30" onclick="toggleFavorito(30)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Audio</span>
+            <span class="tag-marca-card">Anker</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(30)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto30.jpg" alt="Parlante Anker Soundcore 2" onerror="this.src='imagenes/producto30.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(30)" style="cursor: pointer;" title="Haz clic para ver detalles">Parlante Anker Soundcore 2</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>24 unidades</strong>
+            </div>
+            <p>Parlante Bluetooth resistente al agua con tecnología BassUp patentada, sonido estéreo de 12W y 24 horas de batería.</p>
+            <div class="producto-precio-box">
+                <strong>$40.00 <span>B/. 40.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(30, -1)">-</button>
+                    <input type="number" id="qtyCard_30" value="1" min="1" max="24" readonly>
+                    <button type="button" onclick="cambiarQtyCard(30, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(30)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(30)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 31 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Teclado Mecánico Redragon Kumara" data-marca="Redragon">
+            <button class="btn-card-fav" data-id="31" onclick="toggleFavorito(31)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Redragon</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(31)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto31.jpg" alt="Teclado Mecánico Redragon Kumara" onerror="this.src='imagenes/producto31.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(31)" style="cursor: pointer;" title="Haz clic para ver detalles">Teclado Mecánico Redragon Kumara</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>28 unidades</strong>
+            </div>
+            <p>Teclado mecánico compacto formato TKL con interruptores mecánicos Outemu Blue táctiles y retroiluminación roja.</p>
+            <div class="producto-precio-box">
+                <strong>$55.00 <span>B/. 55.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(31, -1)">-</button>
+                    <input type="number" id="qtyCard_31" value="1" min="1" max="28" readonly>
+                    <button type="button" onclick="cambiarQtyCard(31, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(31)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(31)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 32 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Mouse Inalámbrico Logitech M170" data-marca="Logitech">
+            <button class="btn-card-fav" data-id="32" onclick="toggleFavorito(32)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Logitech</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(32)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto32.jpg" alt="Mouse Inalámbrico Logitech M170" onerror="this.src='imagenes/producto32.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(32)" style="cursor: pointer;" title="Haz clic para ver detalles">Mouse Inalámbrico Logitech M170</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>40 unidades</strong>
+            </div>
+            <p>Mouse inalámbrico confiable y compacto con alcance de 10 metros, conexión 2.4GHz y batería de hasta 12 meses.</p>
+            <div class="producto-precio-box">
+                <strong>$15.00 <span>B/. 15.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(32, -1)">-</button>
+                    <input type="number" id="qtyCard_32" value="1" min="1" max="40" readonly>
+                    <button type="button" onclick="cambiarQtyCard(32, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(32)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(32)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 33 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Memoria USB Kingston 128GB 3.2" data-marca="Kingston">
+            <button class="btn-card-fav" data-id="33" onclick="toggleFavorito(33)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Kingston</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(33)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto33.jpg" alt="Memoria USB Kingston 128GB 3.2" onerror="this.src='imagenes/producto33.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(33)" style="cursor: pointer;" title="Haz clic para ver detalles">Memoria USB Kingston 128GB 3.2</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>50 unidades</strong>
+            </div>
+            <p>Memoria USB 3.2 Gen 1 con carcasa metálica ultrarresistente y alta velocidad de lectura para transferir archivos.</p>
+            <div class="producto-precio-box">
+                <strong>$20.00 <span>B/. 20.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(33, -1)">-</button>
+                    <input type="number" id="qtyCard_33" value="1" min="1" max="50" readonly>
+                    <button type="button" onclick="cambiarQtyCard(33, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(33)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(33)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 34 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Disco Sólido Externo SSD 1TB" data-marca="Kingston">
+            <button class="btn-card-fav" data-id="34" onclick="toggleFavorito(34)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Kingston</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(34)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto34.jpg" alt="Disco Sólido Externo SSD 1TB" onerror="this.src='imagenes/producto34.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(34)" style="cursor: pointer;" title="Haz clic para ver detalles">Disco Sólido Externo SSD 1TB</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>19 unidades</strong>
+            </div>
+            <p>Unidad SSD externa portátil de 1050 MB/s resistente a caídas y golpes para copias de seguridad de alta velocidad.</p>
+            <div class="producto-precio-box">
+                <strong>$90.00 <span>B/. 90.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(34, -1)">-</button>
+                    <input type="number" id="qtyCard_34" value="1" min="1" max="19" readonly>
+                    <button type="button" onclick="cambiarQtyCard(34, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(34)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(34)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 35 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Hub Adaptador USB-C 7 en 1" data-marca="Ugreen">
+            <button class="btn-card-fav" data-id="35" onclick="toggleFavorito(35)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Ugreen</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(35)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto35.jpg" alt="Hub Adaptador USB-C 7 en 1" onerror="this.src='imagenes/producto35.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(35)" style="cursor: pointer;" title="Haz clic para ver detalles">Hub Adaptador USB-C 7 en 1</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>26 unidades</strong>
+            </div>
+            <p>Adaptador multipuerto de aluminio con salida HDMI 4K, 3 puertos USB 3.0, lector SD/TF y puerto de carga Power Delivery 100W.</p>
+            <div class="producto-precio-box">
+                <strong>$35.00 <span>B/. 35.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(35, -1)">-</button>
+                    <input type="number" id="qtyCard_35" value="1" min="1" max="26" readonly>
+                    <button type="button" onclick="cambiarQtyCard(35, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(35)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(35)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 36 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Webcam Logitech C920 HD Pro" data-marca="Logitech">
+            <button class="btn-card-fav" data-id="36" onclick="toggleFavorito(36)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Logitech</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(36)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto36.jpg" alt="Webcam Logitech C920 HD Pro" onerror="this.src='imagenes/producto36.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(36)" style="cursor: pointer;" title="Haz clic para ver detalles">Webcam Logitech C920 HD Pro</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>14 unidades</strong>
+            </div>
+            <p>Cámara web Full HD 1080p a 30fps con micrófonos estéreo duales, enfoque automático y corrección automática de luz.</p>
+            <div class="producto-precio-box">
+                <strong>$75.00 <span>B/. 75.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(36, -1)">-</button>
+                    <input type="number" id="qtyCard_36" value="1" min="1" max="14" readonly>
+                    <button type="button" onclick="cambiarQtyCard(36, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(36)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(36)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 37 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Soporte Ergonómico para Laptop" data-marca="Baseus">
+            <button class="btn-card-fav" data-id="37" onclick="toggleFavorito(37)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Baseus</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(37)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto37.jpg" alt="Soporte Ergonómico para Laptop" onerror="this.src='imagenes/producto37.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(37)" style="cursor: pointer;" title="Haz clic para ver detalles">Soporte Ergonómico para Laptop</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>35 unidades</strong>
+            </div>
+            <p>Base de aluminio plegable y portátil con 6 niveles de inclinación para mejorar la postura cervical y ventilación pasiva.</p>
+            <div class="producto-precio-box">
+                <strong>$25.00 <span>B/. 25.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(37, -1)">-</button>
+                    <input type="number" id="qtyCard_37" value="1" min="1" max="35" readonly>
+                    <button type="button" onclick="cambiarQtyCard(37, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(37)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(37)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 38 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Cargador Rápido GaN 65W" data-marca="Anker">
+            <button class="btn-card-fav" data-id="38" onclick="toggleFavorito(38)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Anker</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(38)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto38.jpg" alt="Cargador Rápido GaN 65W" onerror="this.src='imagenes/producto38.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(38)" style="cursor: pointer;" title="Haz clic para ver detalles">Cargador Rápido GaN 65W</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>21 unidades</strong>
+            </div>
+            <p>Cargador compacto de alta eficiencia con tecnología nitruro de galio para cargar laptop, tablet y smartphone a la vez.</p>
+            <div class="producto-precio-box">
+                <strong>$40.00 <span>B/. 40.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(38, -1)">-</button>
+                    <input type="number" id="qtyCard_38" value="1" min="1" max="21" readonly>
+                    <button type="button" onclick="cambiarQtyCard(38, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(38)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(38)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 39 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Teclado Inalámbrico Logitech K380" data-marca="Logitech">
+            <button class="btn-card-fav" data-id="39" onclick="toggleFavorito(39)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Logitech</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(39)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto39.jpg" alt="Teclado Inalámbrico Logitech K380" onerror="this.src='imagenes/producto39.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(39)" style="cursor: pointer;" title="Haz clic para ver detalles">Teclado Inalámbrico Logitech K380</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>16 unidades</strong>
+            </div>
+            <p>Teclado Bluetooth multidispositivo ultra delgado y silencioso compatible con Windows, Mac, iPad, iPhone y Android.</p>
+            <div class="producto-precio-box">
+                <strong>$45.00 <span>B/. 45.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(39, -1)">-</button>
+                    <input type="number" id="qtyCard_39" value="1" min="1" max="16" readonly>
+                    <button type="button" onclick="cambiarQtyCard(39, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(39)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(39)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 40 -->
+        <div class="producto" data-categoria="accesorios" data-nombre="Mouse Pad Ergonómico XXL" data-marca="Redragon">
+            <button class="btn-card-fav" data-id="40" onclick="toggleFavorito(40)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Accesorios</span>
+            <span class="tag-marca-card">Redragon</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(40)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto40.jpg" alt="Mouse Pad Ergonómico XXL" onerror="this.src='imagenes/producto40.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(40)" style="cursor: pointer;" title="Haz clic para ver detalles">Mouse Pad Ergonómico XXL</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>32 unidades</strong>
+            </div>
+            <p>Tapete extendido de escritorio de 90x40 cm con base antideslizante de goma natural, superficie impermeable y bordes cosidos.</p>
+            <div class="producto-precio-box">
+                <strong>$18.00 <span>B/. 18.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(40, -1)">-</button>
+                    <input type="number" id="qtyCard_40" value="1" min="1" max="32" readonly>
+                    <button type="button" onclick="cambiarQtyCard(40, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(40)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(40)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 41 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Control Xbox Wireless Controller" data-marca="Microsoft Xbox">
+            <button class="btn-card-fav" data-id="41" onclick="toggleFavorito(41)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">Microsoft Xbox</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(41)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto41.jpg" alt="Control Xbox Wireless Controller" onerror="this.src='imagenes/producto41.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(41)" style="cursor: pointer;" title="Haz clic para ver detalles">Control Xbox Wireless Controller</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>15 unidades</strong>
+            </div>
+            <p>Mando ergonómico oficial inalámbrico con agarre texturizado, cruceta híbrida y compatibilidad con PC, Xbox y móviles.</p>
+            <div class="producto-precio-box">
+                <strong>$65.00 <span>B/. 65.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(41, -1)">-</button>
+                    <input type="number" id="qtyCard_41" value="1" min="1" max="15" readonly>
+                    <button type="button" onclick="cambiarQtyCard(41, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(41)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(41)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 42 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Mouse Gamer Logitech G502 HERO" data-marca="Logitech G">
+            <button class="btn-card-fav" data-id="42" onclick="toggleFavorito(42)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">Logitech G</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(42)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto42.jpg" alt="Mouse Gamer Logitech G502 HERO" onerror="this.src='imagenes/producto42.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(42)" style="cursor: pointer;" title="Haz clic para ver detalles">Mouse Gamer Logitech G502 HERO</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>20 unidades</strong>
+            </div>
+            <p>Sensor óptico de 25,600 DPI con precisión milimétrica, 11 botones programables, rueda hiperrápida y pesas ajustables.</p>
+            <div class="producto-precio-box">
+                <strong>$50.00 <span>B/. 50.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(42, -1)">-</button>
+                    <input type="number" id="qtyCard_42" value="1" min="1" max="20" readonly>
+                    <button type="button" onclick="cambiarQtyCard(42, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(42)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(42)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 43 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Audífonos Gamer Razer BlackShark V2" data-marca="Razer">
+            <button class="btn-card-fav" data-id="43" onclick="toggleFavorito(43)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">Razer</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(43)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto43.jpg" alt="Audífonos Gamer Razer BlackShark V2" onerror="this.src='imagenes/producto43.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(43)" style="cursor: pointer;" title="Haz clic para ver detalles">Audífonos Gamer Razer BlackShark V2</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>14 unidades</strong>
+            </div>
+            <p>Sonido espacial THX Spatial Audio, diafragmas de titanio TriForce de 50mm, micrófono cardioide HyperClear y almohadillas transpirables.</p>
+            <div class="producto-precio-box">
+                <strong>$85.00 <span>B/. 85.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(43, -1)">-</button>
+                    <input type="number" id="qtyCard_43" value="1" min="1" max="14" readonly>
+                    <button type="button" onclick="cambiarQtyCard(43, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(43)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(43)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 44 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Teclado Gamer Corsair K55 RGB" data-marca="Corsair">
+            <button class="btn-card-fav" data-id="44" onclick="toggleFavorito(44)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">Corsair</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(44)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto44.jpg" alt="Teclado Gamer Corsair K55 RGB" onerror="this.src='imagenes/producto44.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(44)" style="cursor: pointer;" title="Haz clic para ver detalles">Teclado Gamer Corsair K55 RGB</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>11 unidades</strong>
+            </div>
+            <p>Retroiluminación dinámica RGB de 3 zonas, 6 teclas macro dedicadas configurables con software iCUE y reposamuñecas extraíble.</p>
+            <div class="producto-precio-box">
+                <strong>$60.00 <span>B/. 60.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(44, -1)">-</button>
+                    <input type="number" id="qtyCard_44" value="1" min="1" max="11" readonly>
+                    <button type="button" onclick="cambiarQtyCard(44, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(44)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(44)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 45 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Control DualSense PS5 Inalámbrico" data-marca="Sony PlayStation">
+            <button class="btn-card-fav" data-id="45" onclick="toggleFavorito(45)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">Sony PlayStation</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(45)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto45.jpg" alt="Control DualSense PS5 Inalámbrico" onerror="this.src='imagenes/producto45.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(45)" style="cursor: pointer;" title="Haz clic para ver detalles">Control DualSense PS5 Inalámbrico</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>18 unidades</strong>
+            </div>
+            <p>Gatillos adaptativos con resistencia dinámica, retroalimentación háptica inmersiva, altavoz integrado y micrófono.</p>
+            <div class="producto-precio-box">
+                <strong>$70.00 <span>B/. 70.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(45, -1)">-</button>
+                    <input type="number" id="qtyCard_45" value="1" min="1" max="18" readonly>
+                    <button type="button" onclick="cambiarQtyCard(45, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(45)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(45)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 46 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Silla Gamer Ergonómica Cougar" data-marca="Cougar">
+            <button class="btn-card-fav" data-id="46" onclick="toggleFavorito(46)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">Cougar</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(46)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto46.jpg" alt="Silla Gamer Ergonómica Cougar" onerror="this.src='imagenes/producto46.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(46)" style="cursor: pointer;" title="Haz clic para ver detalles">Silla Gamer Ergonómica Cougar</h3>
+            <div class="disponibilidad-box stock-bajo">
+                🟢 Disponibles: <strong>6 unidades</strong>
+            </div>
+            <p>Estructura de acero reforzado, respaldo reclinable a 180 grados, reposabrazos 3D y cojines viscoelásticos lumbar y cervical.</p>
+            <div class="producto-precio-box">
+                <strong>$185.00 <span>B/. 185.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(46, -1)">-</button>
+                    <input type="number" id="qtyCard_46" value="1" min="1" max="6" readonly>
+                    <button type="button" onclick="cambiarQtyCard(46, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(46)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(46)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 47 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Volante y Pedales Logitech G29" data-marca="Logitech G">
+            <button class="btn-card-fav" data-id="47" onclick="toggleFavorito(47)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">Logitech G</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(47)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto47.jpg" alt="Volante y Pedales Logitech G29" onerror="this.src='imagenes/producto47.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(47)" style="cursor: pointer;" title="Haz clic para ver detalles">Volante y Pedales Logitech G29</h3>
+            <div class="disponibilidad-box stock-bajo">
+                🟢 Disponibles: <strong>4 unidades</strong>
+            </div>
+            <p>Simulador de carreras profesional con Force Feedback de dos motores, levas de cambio de acero inoxidable y pedales no lineales.</p>
+            <div class="producto-precio-box">
+                <strong>$260.00 <span>B/. 260.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(47, -1)">-</button>
+                    <input type="number" id="qtyCard_47" value="1" min="1" max="4" readonly>
+                    <button type="button" onclick="cambiarQtyCard(47, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(47)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(47)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 48 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Micrófono Gamer Razer Seiren Mini" data-marca="Razer">
+            <button class="btn-card-fav" data-id="48" onclick="toggleFavorito(48)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">Razer</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(48)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto48.jpg" alt="Micrófono Gamer Razer Seiren Mini" onerror="this.src='imagenes/producto48.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(48)" style="cursor: pointer;" title="Haz clic para ver detalles">Micrófono Gamer Razer Seiren Mini</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>16 unidades</strong>
+            </div>
+            <p>Micrófono condensador ultracompacto para streaming con cápsula de 14mm y patrón supercardioide que elimina ruidos de fondo.</p>
+            <div class="producto-precio-box">
+                <strong>$48.00 <span>B/. 48.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(48, -1)">-</button>
+                    <input type="number" id="qtyCard_48" value="1" min="1" max="16" readonly>
+                    <button type="button" onclick="cambiarQtyCard(48, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(48)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(48)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 49 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Mouse Gamer Redragon Cobra M711" data-marca="Redragon">
+            <button class="btn-card-fav" data-id="49" onclick="toggleFavorito(49)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">Redragon</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(49)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto49.jpg" alt="Mouse Gamer Redragon Cobra M711" onerror="this.src='imagenes/producto49.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(49)" style="cursor: pointer;" title="Haz clic para ver detalles">Mouse Gamer Redragon Cobra M711</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>22 unidades</strong>
+            </div>
+            <p>Sensor óptico de 10,000 DPI, iluminación RGB Chroma personalizable de 16.8 millones de colores y 7 botones programables.</p>
+            <div class="producto-precio-box">
+                <strong>$28.00 <span>B/. 28.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(49, -1)">-</button>
+                    <input type="number" id="qtyCard_49" value="1" min="1" max="22" readonly>
+                    <button type="button" onclick="cambiarQtyCard(49, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(49)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(49)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 50 -->
+        <div class="producto" data-categoria="gaming" data-nombre="Audífonos Gamer HyperX Cloud II" data-marca="HyperX">
+            <button class="btn-card-fav" data-id="50" onclick="toggleFavorito(50)" title="Agregar a favoritos">🤍</button>
+            <span class="tag-categoria">Gaming</span>
+            <span class="tag-marca-card">HyperX</span>
+            <div class="imagen-producto" onclick="abrirModalProducto(50)" style="cursor: pointer;" title="Haz clic para ver detalles">
+                <img src="imagenes/producto50.jpg" alt="Audífonos Gamer HyperX Cloud II" onerror="this.src='imagenes/producto50.svg'">
+            </div>
+            <h3 onclick="abrirModalProducto(50)" style="cursor: pointer;" title="Haz clic para ver detalles">Audífonos Gamer HyperX Cloud II</h3>
+            <div class="disponibilidad-box ">
+                🟢 Disponibles: <strong>13 unidades</strong>
+            </div>
+            <p>Sonido envolvente virtual 7.1 con caja de control de audio USB, diadema resistente de aluminio y almohadillas de espuma viscoelástica.</p>
+            <div class="producto-precio-box">
+                <strong>$89.00 <span>B/. 89.00</span></strong>
+                <div class="card-selector-box">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">Cantidad:</span>
+                    <button type="button" onclick="cambiarQtyCard(50, -1)">-</button>
+                    <input type="number" id="qtyCard_50" value="1" min="1" max="13" readonly>
+                    <button type="button" onclick="cambiarQtyCard(50, 1)">+</button>
+                </div>
+                <div class="card-botones-acciones">
+                    <button onclick="agregarDesdeCard(50)" style="flex: 1;">
+                        🛒 Agregar
+                    </button>
+                    <button onclick="abrirModalProducto(50)" class="btn-ver-detalle" title="Ver detalles y especificaciones completas">
+                        👁️ Ver más
+                    </button>
+                </div>
+            </div>
+        </div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<!-- MODAL DE DETALLES DEL PRODUCTO -->
+<div id="modalProducto" class="modal-overlay"></div>
+
+<!-- PIE DE PÁGINA INSTITUCIONAL -->
+<footer>
+    <div class="footer-contenedor">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Cybertech</h3>
+                <p>Tienda virtual especializada en soluciones informáticas, cómputo, telefonía móvil y accesorios gamer en Panamá.</p>
+                <div class="footer-metodos-pago">
+                    <span class="pago-pill">Yappy</span>
+                    <span class="pago-pill">Visa</span>
+                    <span class="pago-pill">Mastercard</span>
+                    <span class="pago-pill">Banco General</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Categorías</h3>
+                <ul>
+                    <li><a href="productos.html?cat=computadoras">Computadoras (10)</a></li>
+                    <li><a href="productos.html?cat=celulares">Celulares (10)</a></li>
+                    <li><a href="productos.html?cat=audio">Audio (10)</a></li>
+                    <li><a href="productos.html?cat=accesorios">Accesorios (10)</a></li>
+                    <li><a href="productos.html?cat=gaming">Gaming (10)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Catálogo Completo</a></li>
+                    <li><a href="favoritos.html">Mis Favoritos ❤️</a></li>
+                    <li><a href="carrito.html">Mi Carrito de Compras</a></li>
+                    <li><a href="contacto.html">Formulario y Checkout</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Proyecto Académico</h3>
+                <div class="badge-estudiante">
+                    <p><strong>Estudiante:</strong> Roberto Vasquez</p>
+                    <p><strong>Universidad:</strong> Universidad de Panamá</p>
+                    <p><strong>Facultad:</strong> Facultad de Informática</p>
+                    <p><strong>Curso:</strong> Programación para Web</p>
+                    <p><strong>Docente:</strong> Magíster Alma V. Bosquez</p>
+                    <p><strong>Período:</strong> Semestral II Semestre 2026</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-creditos">
+            <p>&copy; 2026 <strong>Cybertech</strong> | Desarrollado por <strong>Roberto Vasquez</strong> - <strong>Universidad de Panamá</strong>. Proyecto Académico de Programación Web.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/funciones.js"></script>
+</body>
+</html>

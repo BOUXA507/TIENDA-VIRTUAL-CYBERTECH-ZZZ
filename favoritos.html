@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybertech - Mis Favoritos ❤️</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- BARRA SUPERIOR INFORMATIVA -->
+<div class="top-bar">
+    <div class="top-bar-info">
+        <span>🇵🇦 Envíos a todo Panamá</span>
+        <span>💳 Aceptamos Yappy, Tarjetas y Transferencias</span>
+    </div>
+    <div>
+        <span class="top-bar-badge">Tus Artículos Guardados</span>
+    </div>
+</div>
+
+<!-- ENCABEZADO -->
+<header>
+    <div class="logo">
+        <a href="index.html">
+            <img src="imagenes/logo-blanco.svg" alt="Cybertech Logo" class="logo-img">
+        </a>
+    </div>
+    <button class="menu-hamburguesa" id="btnMenu" onclick="toggleMenu()" aria-label="Abrir menú de navegación">
+        ☰
+    </button>
+    <nav id="menuNav">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="favoritos.html" class="activo nav-favoritos">
+            Favoritos ❤️ <span id="contadorFavoritos">0</span>
+        </a>
+        <a href="carrito.html" class="nav-carrito">
+            Carrito 🛒 <span id="contadorCarrito">0</span>
+        </a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</header>
+
+<!-- CONTENEDOR PRINCIPAL -->
+<main class="contenedor">
+    <div class="breadcrumb">
+        <a href="index.html">Inicio</a> / <a href="productos.html">Catálogo</a> / <span>Mis Favoritos</span>
+    </div>
+
+    <div class="seccion-header" style="text-align: left; margin-bottom: 25px;">
+        <h1>❤️ Mis Productos Favoritos</h1>
+        <p>Aquí se guardan tus productos preferidos para que puedas consultarlos, revisar su disponibilidad por marca y categoría, y añadirlos a tu carrito cuando lo desees.</p>
+    </div>
+
+    <!-- BARRA DE ACCIONES DE FAVORITOS -->
+    <div class="favoritos-header-acciones" id="favoritosAcciones" style="display: none;">
+        <div>
+            <span style="font-weight: 700; color: #1e293b;">✨ Tus artículos guardados</span>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="productos.html" class="boton boton-secundario" style="font-size: 14px; padding: 8px 16px;">
+                + Explorar más productos
+            </a>
+            <button onclick="vaciarFavoritos()" class="boton boton-peligro" style="font-size: 14px; padding: 8px 16px;">
+                🗑️ Vaciar Favoritos
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DINÁMICO DE FAVORITOS -->
+    <div id="favoritosContenido">
+        <!-- Inyectado automáticamente por mostrarFavoritos() -->
+    </div>
+</main>
+
+<!-- MODAL DE DETALLES DEL PRODUCTO -->
+<div id="modalProducto" class="modal-overlay"></div>
+
+<!-- PIE DE PÁGINA INSTITUCIONAL -->
+<footer>
+    <div class="footer-contenedor">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Cybertech</h3>
+                <p>Tienda virtual especializada en soluciones informáticas, cómputo, telefonía móvil y accesorios gamer en Panamá.</p>
+                <div class="footer-metodos-pago">
+                    <span class="pago-pill">Yappy</span>
+                    <span class="pago-pill">Visa</span>
+                    <span class="pago-pill">Mastercard</span>
+                    <span class="pago-pill">Banco General</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Categorías</h3>
+                <ul>
+                    <li><a href="productos.html?cat=computadoras">Computadoras (10)</a></li>
+                    <li><a href="productos.html?cat=celulares">Celulares (10)</a></li>
+                    <li><a href="productos.html?cat=audio">Audio (10)</a></li>
+                    <li><a href="productos.html?cat=accesorios">Accesorios (10)</a></li>
+                    <li><a href="productos.html?cat=gaming">Gaming (10)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Catálogo Completo</a></li>
+                    <li><a href="favoritos.html">Mis Favoritos ❤️</a></li>
+                    <li><a href="carrito.html">Mi Carrito de Compras</a></li>
+                    <li><a href="contacto.html">Formulario y Checkout</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Proyecto Académico</h3>
+                <div class="badge-estudiante">
+                    <p><strong>Estudiante:</strong> Roberto Vasquez</p>
+                    <p><strong>Universidad:</strong> Universidad de Panamá</p>
+                    <p><strong>Facultad:</strong> Facultad de Informática</p>
+                    <p><strong>Curso:</strong> Programación para Web</p>
+                    <p><strong>Docente:</strong> Magíster Alma V. Bosquez</p>
+                    <p><strong>Período:</strong> Semestral II Semestre 2026</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-creditos">
+            <p>&copy; 2026 <strong>Cybertech</strong> | Desarrollado por <strong>Roberto Vasquez</strong> - <strong>Universidad de Panamá</strong>. Proyecto Académico de Programación Web.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/funciones.js"></script>
+</body>
+</html>
