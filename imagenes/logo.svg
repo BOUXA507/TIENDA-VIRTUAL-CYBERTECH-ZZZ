@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 96" width="480" height="96">
+  <defs>
+    <!-- Gradiente Azul Neón Eléctrico para el emblema CB -->
+    <linearGradient id="neonBlueLightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d8ff"/>
+      <stop offset="50%" stop-color="#0088ff"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="neonTextLightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00b4ff"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <filter id="neonGlowLight" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#00b4ff" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Emblema CB con Corona y Escudo en Azul Neón -->
+  <g transform="translate(14, 7) scale(0.68)" filter="url(#neonGlowLight)">
+    <path fill="url(#neonBlueLightGrad)"
+          d="M 44,0 Q 49.5,13.5 57.5,21.5 Q 64.5,15 71,7 Q 71,18 76.5,25.5 Q 80.5,24 84,21.5 L 77,33.5 Q 44,26 11,33.5 L 4,21.5 Q 7.5,24 11.5,25.5 Q 17,18 17,7 Q 23.5,15 30.5,21.5 Q 38.5,13.5 44,0 Z"/>
+    <path fill="url(#neonBlueLightGrad)" fill-rule="evenodd"
+          d="M 0.5,40.5 Q 44,26.5 87.5,40.5 C 85,64 81.5,87 77.5,100.5 Q 65,113.5 44,120 Q 23,113.5 10.5,100.5 C 6.5,87 3,64 0.5,40.5 Z
+             M 6.5,44.5 Q 44,32 81.5,44.5 C 79,65 76,86 72.5,97.5 Q 61,109 44,114.2 Q 27,109 15.5,97.5 C 12,86 9,65 6.5,44.5 Z"/>
+    <path fill="url(#neonBlueLightGrad)"
+          d="M 14,49.5 Q 26.5,44.5 41,44.5 L 41,65.5 L 34,65.5 L 34,53.5 Q 27,53.5 21.5,56 C 23,72 24.5,85 26.5,93.5 Q 30,96.2 34,96.5 L 34,86 L 41,86 L 41,106 Q 29,105 23,100 Q 20,97 19,91 C 17.2,81 15.5,66 14,49.5 Z"/>
+    <path fill="url(#neonBlueLightGrad)" fill-rule="evenodd"
+          d="M 47,44.5 Q 61.5,44.5 74,49.5 C 73.5,57 72.5,63 71,67.5 Q 69.5,70 66.5,71.5 Q 71.2,74.5 70.5,80.5 C 69.5,89 68.5,95 65,100 Q 59,105 47,106 Z
+             M 54,53.5 Q 60,53.5 65.5,56 C 65,61 64.5,65 63.5,67 L 61,68.5 L 54,68.5 Z
+             M 54,76 L 61,76 L 63.5,77.5 C 63,83 62.5,88.5 61.5,93.5 Q 58,96.2 54,96.5 Z"/>
+  </g>
+
+  <!-- Logotipo tipográfico para fondo claro -->
+  <g transform="translate(94, 18)">
+    <text x="0" y="34" font-family="'Segoe UI', 'Montserrat', -apple-system, Roboto, sans-serif"
+          font-weight="900" font-size="38" letter-spacing="1.5" fill="#0f172a">
+      CYBER<tspan fill="url(#neonTextLightGrad)">TECH</tspan>
+    </text>
+    <text x="2" y="58" font-family="'Segoe UI', Roboto, sans-serif"
+          font-weight="700" font-size="13.5" letter-spacing="3.2" fill="#0284c7">
+      TECNOLOGÍA &amp; INNOVACIÓN
+    </text>
+  </g>
+</svg>
